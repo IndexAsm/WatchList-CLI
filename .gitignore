@@ -1,0 +1,8 @@
+build/
+index
+index.exe
+*.elf
+*.hex
+*.lst
+*.bin
+*.map
