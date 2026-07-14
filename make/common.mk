@@ -47,9 +47,11 @@ CPP_FLAGS += $(CPP_MODE_FLAGS)
 # Dynamic Source Discovery Pipeline
 # ============================================================
 
-# 1. Hardcoded shared core files (always required)
-CORE_SOURCES     := src/core/main.cpp
-LIB_CORE_SOURCES := libraries/Math/src/core/mathTest.cpp
+# 1. Shared core files (always required)
+# Dynamically discover all source files under src/core so every core
+# translation unit is compiled without manual edits.
+CORE_SOURCES     := $(shell find src/core -type f \( -name '*.cpp' -o -name '*.c' -o -name '*.S' \) -print)
+LIB_CORE_SOURCES := $(shell find libraries -type f \( -name '*.cpp' -o -name '*.c' -o -name '*.S' \) -path '*/src/core/*' -print)
 
 # 2. Dynamic platform files (automatically scans every C/C++/Assembly file in the directory)
 PLATFORM_DIR     := src/platform/$(PLATFORM)
